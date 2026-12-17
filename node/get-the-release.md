@@ -15,9 +15,7 @@ A release is four files:
 
 [Releases](../reference/releases.md) lists the current version and its checksums.
 
-{% hint style="info" %}
-The node repository is private at the time of writing, so its releases page needs an invitation. Ask the Modulus team for access to the release files.
-{% endhint %}
+The release files are on the node repository's [releases page](https://github.com/Modulus-zkFOL/modulus-node/releases).
 
 ## Check the files
 
@@ -51,4 +49,4 @@ The node prints the verifier identifier and the genesis digest when it starts, a
 
 ## Building from source
 
-The jar builds from the tagged commit with Java 8 and sbt. A second build from a fresh clone of the tag, on the same machine and toolchain, produced a byte-identical jar. The verifier library builds from the zkFOL commit named in `MANIFEST.txt` with the Rust toolchain that repository pins. A library you build yourself reports the same identifier but has a different checksum, because the build is not byte reproducible. The network checks only the identifier. Both builds need access to the private repositories.
+The jar builds from the tagged commit with Java 8 and sbt. A second build from a fresh clone of the tag, on the same machine and toolchain, produced a byte-identical jar. The verifier library builds from the zkFOL commit named in `MANIFEST.txt` with the Rust toolchain that repository pins. A library you build yourself reports the same identifier but has a different checksum, because the build is not byte reproducible. The network checks only the identifier. The node source is at [Modulus-zkFOL/modulus-node](https://github.com/Modulus-zkFOL/modulus-node) and the verifier source at [Modulus-zkFOL/zkFOL](https://github.com/Modulus-zkFOL/zkFOL), which fetches its backend from [Modulus-zkFOL/zinc-plus](https://github.com/Modulus-zkFOL/zinc-plus).
