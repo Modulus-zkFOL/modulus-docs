@@ -1,0 +1,17 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Modulus Documentation
+  structure:
+    - type: space
+      key: modulus-documentation
+      title: Modulus Documentation
+      path: copy-of-modulus-docs
+      default: true
+      content:
+        directory: null
+    - type: space
+      key: testnet
+      title: Testnet
+      path: testnet
+      content:
+        directory: ./
