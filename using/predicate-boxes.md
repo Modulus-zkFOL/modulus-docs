@@ -7,7 +7,7 @@ description: Locking coins with a predicate, and spending them with a proof.
 A predicate box is locked by the hash of a statement, and anyone who can prove the statement can spend the box. [Boxes, predicates and proofs](../overview/boxes-predicates-and-proofs.md) explains the model. This page describes the steps of one spend.
 
 {% hint style="info" %}
-Statements and proofs are produced with the zkFOL compiler, which is currently in a private repository. The steps below describe what each tool does so that the flow is clear before you have access to it.
+Statements and proofs are produced with the zkFOL compiler, at [Modulus-zkFOL/zkFOL](https://github.com/Modulus-zkFOL/zkFOL). The steps below describe what each tool does.
 {% endhint %}
 
 ## 1. Produce the statement and the proof

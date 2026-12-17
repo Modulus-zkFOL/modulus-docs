@@ -51,6 +51,6 @@ Every figure on these pages comes from rehearsals on a single cloud machine with
 * A rule can require that a spend happens at or after a given height. It cannot yet require that a spend happens before a given height.
 * A contract's proof is bound only to the facts its descriptor lists. This lets a fee output or a change output vary, and it means a rule must list every fact it relies on.
 
-## Access
+## Source code
 
-The node's source code, the zkFOL compiler and the verifier's source are in private repositories at the time of writing. Release files are distributed by the Modulus team. Building the verifier yourself, or authoring new predicates and contracts, requires access to those repositories.
+Everything is open source on GitHub: the node at [Modulus-zkFOL/modulus-node](https://github.com/Modulus-zkFOL/modulus-node), the zkFOL compiler at [Modulus-zkFOL/zkFOL](https://github.com/Modulus-zkFOL/zkFOL), and the proving backend the verifier uses at [Modulus-zkFOL/zinc-plus](https://github.com/Modulus-zkFOL/zinc-plus).
