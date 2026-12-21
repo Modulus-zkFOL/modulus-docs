@@ -43,7 +43,7 @@ The vesting contract was run end to end on a local development network with the 
 
 ## How the figures were measured
 
-Every figure on these pages comes from rehearsals on a single cloud machine with an Intel Xeon processor (4 cores at 2.3 to 2.8 GHz), about 15 GB of memory, Linux 6.18 and OpenJDK 1.8.0. Several nodes shared that machine, so the timings were taken under that load. Expect different figures on other hardware and on a network of separate machines.
+Every figure on these pages, apart from the research pages, comes from rehearsals on a single cloud machine with an Intel Xeon processor (4 cores at 2.3 to 2.8 GHz), about 15 GB of memory, Linux 6.18 and OpenJDK 1.8.0. Several nodes shared that machine, so the timings were taken under that load. Expect different figures on other hardware and on a network of separate machines.
 
 ## Known limits of the contract model
 

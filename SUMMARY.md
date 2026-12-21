@@ -34,3 +34,7 @@
 * [REST API](reference/rest-api.md)
 * [Releases](reference/releases.md)
 * [Glossary](reference/glossary.md)
+
+## Research
+
+* [Faster provers and privacy](research/faster-provers-and-privacy.md)

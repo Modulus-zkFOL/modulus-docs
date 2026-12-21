@@ -21,7 +21,8 @@ This is a testnet. Its coins have no value, the software has not been audited (a
 | Mine | [Mining](node/mining.md) |
 | Lock coins with a predicate or a contract | [Predicate boxes](using/predicate-boxes.md) and [Box contracts](using/box-contracts.md) |
 | Look up a value | [Network parameters](reference/network-parameters.md) and [Releases](reference/releases.md) |
+| Read what the prover research found | [Faster provers and privacy](research/faster-provers-and-privacy.md) |
 
 ## What these pages cover
 
-The procedures on these pages are the ones the testnet has been rehearsed with. Where a page gives a number, it was measured on the testnet's own configuration. [Status and limits](overview/status-and-limits.md) lists what has not been tested yet. In particular, every rehearsal so far ran on a single machine.
+The procedures on these pages are the ones the testnet has been rehearsed with. Where a page gives a number, it was measured on the testnet's own configuration, except on the research pages, which describe their own measurements. [Status and limits](overview/status-and-limits.md) lists what has not been tested yet. In particular, every rehearsal so far ran on a single machine.
