@@ -22,7 +22,7 @@ Modulus is a fork of the Ergo reference client. The fork changes how a node deci
 
 ## Predicates and proofs
 
-A predicate is authored with zkFOL Plus, a compiler and proof system for first-order logic predicates that builds on zkFOL. The testnet's proofs are made with Zinc+, the default prover of zkFOL Plus. Zinc+ is a succinct non-interactive argument (a SNARK). Given a predicate and a witness, zkFOL Plus produces two things:
+A predicate is authored with zkFOL Plus, a compiler and proof system for first-order logic predicates that builds on zkFOL. The testnet's proofs are made with Zinc+, one of the provers of zkFOL Plus. Zinc+ is a succinct non-interactive argument (a SNARK). Given a predicate and a witness, zkFOL Plus produces two things:
 
 * a **statement**, which is the canonical encoding of the claim, including its public values
 * a **proof** that the statement is true

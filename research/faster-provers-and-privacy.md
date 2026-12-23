@@ -54,7 +54,7 @@ An input's proof field holds at most 65,535 bytes; a larger proof travels in the
 
 ## Now in zkFOL Plus
 
-[zkFOL Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus) now ships the provers the study recommends [S]. Plonky3 proves over Goldilocks or KoalaBear, and Stwo and halo2 stand by as backups. Plonky3 and halo2 keep the witness private when asked. Such a proof states how large each hidden number may be, and those limits come from the rule and its public values alone, so they say nothing about the numbers themselves [S]. zkFOL Plus also compiles logic to a binary field and proves it there with Binius64, which checks a rule on yes-or-no values 64 rows at once. Each of these four provers works at 100 bits of security or more, and takes the faster shape described above, one equation per condition [S].
+[zkFOL Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus) now ships the provers the study recommends [S]. Plonky3 is its default and proves over Goldilocks or KoalaBear, and Stwo and halo2 stand by as backups. Plonky3 and halo2 keep the witness private when asked. Such a proof states how large each hidden number may be, and those limits come from the rule and its public values alone, so they say nothing about the numbers themselves [S]. zkFOL Plus also compiles logic to a binary field and proves it there with Binius64, which checks a rule on yes-or-no values 64 rows at once. Each of these four provers works at 100 bits of security or more, and takes the faster shape described above, one equation per condition [S].
 
 | Prover | Field | Private proofs | Numbers compared | Longest trace |
 | --- | --- | --- | --- | --- |
