@@ -20,7 +20,7 @@ zkFOL, following the papers of Gabbay and Mendelsohn, turns a predicate into who
 
 **Range checks are essential.** A finite-field proof keeps zkFOL's meaning only if nothing wraps: every value is range-checked below the prime, the trace is shorter than the prime, and no equation's two sides differ by as much as the prime [A]. In control runs without the added range checks, Plonky3 accepted 22 forged proofs and Stwo 26; with them, all were refused [E].
 
-**A faster shape, for Zinc+ too.** zkFOL emits one large equation per statement. One equation per condition, plus selector columns that record which case of an "or" holds, about halved Zinc+'s prove time on the longest example (2,062.1 ms to 992.8 ms at 8,192 rows), with proofs 5% to 7% larger and the same verdicts on 2,520 random forgeries [E, env P]. Short examples gain less. The backend study's comparison below uses this shape throughout.
+**A faster shape, for Zinc+ too.** For Zinc+, zkFOL emits one large equation per statement. One equation per condition, plus selector columns that record which case of an "or" holds, about halved Zinc+'s prove time on the longest example (2,062.1 ms to 992.8 ms at 8,192 rows), with proofs 5% to 7% larger and the same verdicts on 2,520 random forgeries [E, env P]. Short examples gain less. The backend study's comparison below uses this shape throughout.
 
 ## What the backend study measured
 
@@ -44,17 +44,17 @@ With privacy on, a proof hides the derivation, but not the statement, its public
 
 ## Will the proofs fit on chain?
 
-An input's proof field holds at most 65,535 bytes; a larger proof travels in the block's [proofs section](../overview/boxes-predicates-and-proofs.md#three-ways-to-carry-the-proof) (version 2), which the node does not count against the 512 KiB block-size limit and caps separately at 2,048,576 bytes [S]. Even compressed, Zinc+'s proof of the register example in today's shape fits an input only up to 512 rows [S]. Only halo2 fit every measured proof in the field, at 6.4 to 28.6 kB [E, env Q]. On the register example at 1,024 to 8,192 rows, Plonky3 on Goldilocks at proven settings makes proofs of 237 to 316 kB without privacy and 413 to 532 kB with it [E, env Q]. The private ones are 79% to 101% of 512 KiB, and three of the largest fit in one block's proofs section, subject to the block cost limit. Compression of these proofs was not measured, and where private proofs travel is an open design decision for the project.
+An input's proof field holds at most 65,535 bytes; a larger proof travels in the block's [proofs section](../overview/boxes-predicates-and-proofs.md#three-ways-to-carry-the-proof) (version 2), which the node does not count against the 512 KiB block-size limit and caps separately at 2,048,576 bytes [S]. Even compressed, Zinc+'s proof of the register example in the one-equation shape fits an input only up to 512 rows [S]. Only halo2 fit every measured proof in the field, at 6.4 to 28.6 kB [E, env Q]. On the register example at 1,024 to 8,192 rows, Plonky3 on Goldilocks at proven settings makes proofs of 237 to 316 kB without privacy and 413 to 532 kB with it [E, env Q]. The private ones are 79% to 101% of 512 KiB, and three of the largest fit in one block's proofs section, subject to the block cost limit. Compression of these proofs was not measured, and where private proofs travel is an open design decision for the project.
 
 ## What the study recommends
 
-* **Plonky3 on Goldilocks as the default prover.** It is fast, private on demand and runs in-process in Rust, as Zinc+ does. Goldilocks proved all nine examples in the new shape (six of nine in today's) [E] and is the only common small field that holds zkFOL's 32-bit numbers directly [A]; one further example, built on 6,942-bit numbers, fits no new prover [A]. Plonky3's main repository has had no commits since 26 October 2026 [E], so the study advises pinning a known-good commit.
+* **Plonky3 on Goldilocks as the default prover.** It is fast, private on demand and runs in-process in Rust, as Zinc+ does. Goldilocks proved all nine examples in the new shape (six of nine in the one-equation shape) [E] and is the only common small field that holds zkFOL's 32-bit numbers directly [A]; one further example, built on 6,942-bit numbers, fits no new prover [A]. Plonky3's main repository has had no commits since 26 October 2026 [E], so the study advises pinning a known-good commit.
 * **Stwo as a ready backup.** It is about as fast at proven settings and has the most active upstream [E], but no zero-knowledge mode in its core.
 * **halo2 for private proofs that must go on chain.** Its proofs are small and always private, but on four threads it proved the longest example 5.5x slower than Zinc+ [E, env Q], so it suits small contract proofs [A].
 
 ## Now in zkFOL Plus
 
-[zkFOL Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus) now ships the provers the study recommends [S]. Plonky3 proves over Goldilocks or KoalaBear and keeps the witness private when asked, and Stwo and halo2 stand by as backups. zkFOL Plus also compiles logic to a binary field and proves it there with Binius64, which checks a rule on yes-or-no values 64 rows at once. Each of these four provers works at 100 bits of security or more [S].
+[zkFOL Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus) now ships the provers the study recommends [S]. Plonky3 proves over Goldilocks or KoalaBear, and Stwo and halo2 stand by as backups. Plonky3 and halo2 keep the witness private when asked. Such a proof states how large each hidden number may be, and those limits come from the rule and its public values alone, so they say nothing about the numbers themselves [S]. zkFOL Plus also compiles logic to a binary field and proves it there with Binius64, which checks a rule on yes-or-no values 64 rows at once. Each of these four provers works at 100 bits of security or more, and takes the faster shape described above, one equation per condition [S].
 
 | Prover | Field | Private proofs | Numbers compared | Longest trace |
 | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ The longest traces are at 100 bits of security, on the register example [E, env 
 | Plonky3, KoalaBear, private | 52 ms | 7 ms | 208 kB | 284 ms | 14 ms | 488 kB |
 | halo2, private | 135 ms | 7 ms | 4.4 kB | 6,145 ms | 73 ms | 11.9 kB |
 
-On a contract-sized rule Binius64 is the fastest of all, with the smallest proofs after halo2, and on long traces Plonky3 and Stwo lead [E, env T]. Zinc+ proves today's constraint shape here, and the study timed its prototypes another way, so compare figures within one table. The [zkFOL Plus README](https://github.com/Modulus-zkFOL/zkFOL-Plus#readme) says how to choose a prover.
+On a contract-sized rule Binius64 is the fastest of all, with the smallest proofs after halo2, and on long traces Plonky3 and Stwo lead [E, env T]. Zinc+ proves the one-equation shape here, and the study timed its prototypes another way, so compare figures within one table. The [zkFOL Plus README](https://github.com/Modulus-zkFOL/zkFOL-Plus#readme) says how to choose a prover.
 
 ## What this means for the testnet
 
