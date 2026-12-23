@@ -19,7 +19,7 @@ This is the smallest contract that uses a signature. The box can be spent only i
 
 The run refused an unsigned spend, a spend signed by another key, a spend carrying the right key's signature for a different transaction, and a signed spend that paid one nanoERG too little.
 
-Its rule is 321 bytes and its proof 1,268 bytes.
+Its rule is 325 bytes and its proof 1,264 bytes.
 
 ## Ownership
 

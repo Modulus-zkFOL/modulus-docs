@@ -43,10 +43,10 @@ The cost of a spend is charged on the uncompressed length of its proof, so compr
 | Proof | Raw | Compressed |
 | --- | --- | --- |
 | The `hop(64)` example predicate | 46,506 bytes | 12,895 bytes |
-| A vesting contract spend | 96,417 bytes | Not recorded. Too large for the field raw, so it is carried compressed or in the proofs section. |
-| The smallest signed contract | 1,268 bytes | Not recorded |
+| A vesting contract spend | 96,417 bytes | 20,925 bytes. The raw proof does not fit the field, so it is carried compressed or in the proofs section. |
+| The smallest signed contract | 1,264 bytes | 395 bytes |
 
-Proof size depends on the shape of the predicate, and compression ratios vary widely with it. Measure a proof before choosing version 1.
+The two contract sizes were measured with the compiler rather than in a rehearsal, and do not depend on the machine. Proof size depends on the shape of the predicate, and compression ratios vary widely with it. Measure a proof before choosing version 1.
 
 ## Contracts
 

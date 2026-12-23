@@ -27,7 +27,7 @@ The proof is not zero-knowledge and can reveal part of the witness, so do not pu
 
 A value binds the box only if it is named as a claim. Otherwise two different witnesses of the same predicate can produce the same statement, and either one opens a box locked by it.
 
-Use the zkFOL Plus version the network's verifier was built from. A statement made by an older compiler is not accepted.
+Use the version of zkFOL Plus that the network's verifier was built from. `MANIFEST.txt` in the [release](../reference/releases.md) gives its Git commit. A statement made by zkFOL 0.5.0, the compiler of the testnet's first chain, is not accepted. Later versions of zkFOL Plus write the statement of many predicates differently, among them every predicate with a comparison such as `>`, and a different statement has a different commitment. Lock and open a box with the same version.
 
 ## 2. Make the address
 
