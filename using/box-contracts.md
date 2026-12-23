@@ -74,4 +74,4 @@ Submit a version 4 spend to `POST /transactions` and a version 5 spend to `POST 
 
 ## Writing a contract
 
-Contracts are written with the zkFOL compiler, which checks the limits above and produces the rule, the descriptor and, for each spend, the proof. The compiler is at [Modulus-zkFOL/zkFOL](https://github.com/Modulus-zkFOL/zkFOL). [Contract examples](contract-examples.md) describes four contracts that have been run end to end.
+Contracts are written with the zkFOL Plus compiler, which checks the limits above and produces the rule, the descriptor and, for each spend, the proof. The compiler is at [Modulus-zkFOL/zkFOL-Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus). [Contract examples](contract-examples.md) describes four contracts that have been run end to end.
