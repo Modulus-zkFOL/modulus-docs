@@ -7,12 +7,12 @@ description: Locking coins with a predicate, and spending them with a proof.
 A predicate box is locked by the hash of a statement, and anyone who can prove the statement can spend the box. [Boxes, predicates and proofs](../overview/boxes-predicates-and-proofs.md) explains the model. This page describes the steps of one spend.
 
 {% hint style="info" %}
-Statements and proofs are produced with the zkFOL compiler, at [Modulus-zkFOL/zkFOL](https://github.com/Modulus-zkFOL/zkFOL). The steps below describe what each tool does.
+Statements and proofs are produced with zkFOL Plus, the compiler at [Modulus-zkFOL/zkFOL-Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus). The steps below describe what each tool does.
 {% endhint %}
 
 ## 1. Produce the statement and the proof
 
-From a predicate and a witness, zkFOL produces the three values a spend needs:
+From a predicate and a witness, zkFOL Plus produces the three values a spend needs:
 
 ```elixir
 {:ok, spend} = Zkfol.Spend.build(pred, witness, claims: [{"n", 1, 2}], len: 2)
@@ -27,7 +27,7 @@ The proof is not zero-knowledge and can reveal part of the witness, so do not pu
 
 A value binds the box only if it is named as a claim. Otherwise two different witnesses of the same predicate can produce the same statement, and either one opens a box locked by it.
 
-Use the zkFOL version the network's verifier was built from. A statement made by an older compiler is not accepted.
+Use the zkFOL Plus version the network's verifier was built from. A statement made by an older compiler is not accepted.
 
 ## 2. Make the address
 

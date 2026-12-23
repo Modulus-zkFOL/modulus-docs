@@ -1,5 +1,5 @@
 ---
-description: What two studies found about running zkFOL on faster provers with privacy, and what it means for the testnet.
+description: What two studies found about running zkFOL on faster provers with privacy, what zkFOL Plus now offers, and what it means for the testnet.
 ---
 
 # Faster provers and privacy
@@ -7,7 +7,7 @@ description: What two studies found about running zkFOL on faster provers with p
 Every proof on the Modulus testnet is made with Zinc+. In December 2026 two studies asked whether zkFOL could run on faster, actively maintained proof systems, ideally with privacy. Labels such as [E, env Q] are explained [at the end](#how-the-figures-were-measured).
 
 {% hint style="info" %}
-Nothing on the testnet changes as a result. The studies recommend a direction, and no new prover has been adopted.
+The testnet still proves with Zinc+. Since the studies, zkFOL Plus has added the provers they recommend and a binary-field prover, as [Now in zkFOL Plus](#now-in-zkfol-plus) describes.
 {% endhint %}
 
 ## The question
@@ -20,7 +20,7 @@ zkFOL, following the papers of Gabbay and Mendelsohn, turns a predicate into who
 
 **Range checks are essential.** A finite-field proof keeps zkFOL's meaning only if nothing wraps: every value is range-checked below the prime, the trace is shorter than the prime, and no equation's two sides differ by as much as the prime [A]. In control runs without the added range checks, Plonky3 accepted 22 forged proofs and Stwo 26; with them, all were refused [E].
 
-**A faster shape, for Zinc+ too.** zkFOL emits one large equation per statement. One equation per condition, plus selector columns that record which case of an "or" holds, about halved Zinc+'s prove time on the longest example (2,062.1 ms to 992.8 ms at 8,192 rows), with proofs 5% to 7% larger and the same verdicts on 2,520 random forgeries [E, env P]. Short examples gain less. The comparison below uses this shape throughout.
+**A faster shape, for Zinc+ too.** zkFOL emits one large equation per statement. One equation per condition, plus selector columns that record which case of an "or" holds, about halved Zinc+'s prove time on the longest example (2,062.1 ms to 992.8 ms at 8,192 rows), with proofs 5% to 7% larger and the same verdicts on 2,520 random forgeries [E, env P]. Short examples gain less. The backend study's comparison below uses this shape throughout.
 
 ## What the backend study measured
 
@@ -52,15 +52,43 @@ An input's proof field holds at most 65,535 bytes; a larger proof travels in the
 * **Stwo as a ready backup.** It is about as fast at proven settings and has the most active upstream [E], but no zero-knowledge mode in its core.
 * **halo2 for private proofs that must go on chain.** Its proofs are small and always private, but on four threads it proved the longest example 5.5x slower than Zinc+ [E, env Q], so it suits small contract proofs [A].
 
+## Now in zkFOL Plus
+
+[zkFOL Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus) now ships the provers the study recommends [S]. Plonky3 proves over Goldilocks or KoalaBear and keeps the witness private when asked, and Stwo and halo2 stand by as backups. zkFOL Plus also compiles logic to a binary field and proves it there with Binius64, which checks a rule on yes-or-no values 64 rows at once. Each of these four provers works at 100 bits of security or more [S].
+
+| Prover | Field | Private proofs | Numbers compared | Longest trace |
+| --- | --- | --- | --- | --- |
+| Plonky3 | Goldilocks | Yes | Up to 62 bits | 1,048,576 rows |
+| Plonky3 | KoalaBear | Yes | Up to 30 bits | 262,144 rows |
+| Stwo | Mersenne31 | No | Up to 30 bits | 65,536 rows |
+| halo2 | Pallas | Yes | Up to 62 bits | 8,192 rows |
+| Binius64 | Binary, 2¹²⁸ elements | No | Up to 62 bits | 16,384 rows |
+
+The longest traces are at 100 bits of security, on the register example [E, env T]. On the 31-bit fields and on Binius64 a wider rule takes fewer rows, as does a private proof on KoalaBear, and halo2 reads a list on up to 256 rows [S]. The timings below are medians with each prover called as a user calls it [E, env T]. The time lock is a contract-sized rule from the zkFOL Plus examples, and the 8,192 rows are the register example:
+
+| Prover | Time lock | Check | Proof | 8,192 rows | Check | Proof |
+| --- | --- | --- | --- | --- | --- | --- |
+| Zinc+ | 13 ms | 2 ms | 48 kB | 1,634 ms | 41 ms | 343 kB |
+| Plonky3, Goldilocks | 32 ms | 3 ms | 97 kB | 108 ms | 8 ms | 269 kB |
+| Plonky3, KoalaBear | 38 ms | 3 ms | 87 kB | 86 ms | 8 ms | 258 kB |
+| Stwo | 18 ms | 1 ms | 80 kB | 73 ms | 3 ms | 208 kB |
+| halo2 | 70 ms | 7 ms | 2.2 kB | 2,054 ms | 64 ms | 4.3 kB |
+| Binius64 | 2.6 ms | 0.5 ms | 12.5 kB | 180 ms | 99 ms | 155 kB |
+| Plonky3, Goldilocks, private | 50 ms | 7 ms | 220 kB | 404 ms | 16 ms | 569 kB |
+| Plonky3, KoalaBear, private | 52 ms | 7 ms | 208 kB | 284 ms | 14 ms | 488 kB |
+| halo2, private | 135 ms | 7 ms | 4.4 kB | 6,145 ms | 73 ms | 11.9 kB |
+
+On a contract-sized rule Binius64 is the fastest of all, with the smallest proofs after halo2, and on long traces Plonky3 and Stwo lead [E, env T]. Zinc+ proves today's constraint shape here, and the study timed its prototypes another way, so compare figures within one table. The [zkFOL Plus README](https://github.com/Modulus-zkFOL/zkFOL-Plus#readme) says how to choose a prover.
+
 ## What this means for the testnet
 
 Nothing changes yet. The testnet proves and verifies with Zinc+, and as [Status and limits](../overview/status-and-limits.md) says, its proofs are not zero-knowledge: treat anything in a witness as public.
 
 ## The full reports
 
-* [The finite-field report](https://github.com/Modulus-zkFOL/zkFOL/blob/main/analysis/FINITE_FIELDS.md): the mathematics, the safety conditions and the new constraint shape.
-* [The backend study](https://github.com/Modulus-zkFOL/zkFOL/blob/main/analysis/BACKENDS.md): every measurement, the forgery suites, privacy and proof sizes.
+* [The finite-field report](https://github.com/Modulus-zkFOL/zkFOL-Plus/blob/main/analysis/FINITE_FIELDS.md): the mathematics, the safety conditions and the new constraint shape.
+* [The backend study](https://github.com/Modulus-zkFOL/zkFOL-Plus/blob/main/analysis/BACKENDS.md): every measurement, the forgery suites, privacy and proof sizes.
 
 ## How the figures were measured
 
-The figures here come from the studies' benchmarks rather than from testnet rehearsals. [E] marks a figure executed in the studies, [S] one read in a source and [A] one argued. Windows: P, the finite-field study, run alongside other jobs, so its absolute times are upper bounds; Q, the backend benchmark's quiet window on 21 December 2026, in which differences below about 1.5x are noise; R, spot checks later that day. All ran on one shared cloud machine: Intel Xeon @ 2.30 GHz, 4 vCPUs with AVX-512, 15.7 GiB RAM, Ubuntu 24.04.5, Linux 6.18.44. No trace longer than 8,192 rows was measured.
+The figures here come from benchmarks rather than from testnet rehearsals. [E] marks a figure executed, [S] one read in a source and [A] one argued. Windows: P, the finite-field study, run alongside other jobs, so its absolute times are upper bounds; Q, the backend benchmark's quiet window on 21 December 2026, in which differences below about 1.5x are noise; R, spot checks later that day; T, the provers that zkFOL Plus ships, on 23 December 2026. All ran on the same kind of shared cloud machine: Intel Xeon @ 2.30 GHz, 4 vCPUs with AVX-512, 15.7 GiB RAM, Ubuntu 24.04.5, Linux 6.18.44. The studies measured no trace longer than 8,192 rows.

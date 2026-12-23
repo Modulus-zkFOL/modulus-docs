@@ -21,7 +21,7 @@ This is a testnet. Its coins have no value, the software has not been audited (a
 | Mine | [Mining](node/mining.md) |
 | Lock coins with a predicate or a contract | [Predicate boxes](using/predicate-boxes.md) and [Box contracts](using/box-contracts.md) |
 | Look up a value | [Network parameters](reference/network-parameters.md) and [Releases](reference/releases.md) |
-| Read what the prover research found | [Faster provers and privacy](research/faster-provers-and-privacy.md) |
+| See the provers zkFOL Plus offers and the research behind them | [Faster provers and privacy](research/faster-provers-and-privacy.md) |
 
 ## What these pages cover
 

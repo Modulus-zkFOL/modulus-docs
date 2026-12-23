@@ -53,4 +53,4 @@ Every figure on these pages, apart from the research pages, comes from rehearsal
 
 ## Source code
 
-Everything is open source on GitHub: the node at [Modulus-zkFOL/modulus-node](https://github.com/Modulus-zkFOL/modulus-node), the zkFOL compiler at [Modulus-zkFOL/zkFOL](https://github.com/Modulus-zkFOL/zkFOL), and the proving backend the verifier uses at [Modulus-zkFOL/zinc-plus](https://github.com/Modulus-zkFOL/zinc-plus).
+Everything is open source on GitHub: the node at [Modulus-zkFOL/modulus-node](https://github.com/Modulus-zkFOL/modulus-node), the zkFOL Plus compiler at [Modulus-zkFOL/zkFOL-Plus](https://github.com/Modulus-zkFOL/zkFOL-Plus), and the proving backend the verifier uses at [Modulus-zkFOL/zinc-plus](https://github.com/Modulus-zkFOL/zinc-plus).
